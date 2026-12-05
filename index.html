@@ -8,9 +8,9 @@
 :root{--bg:#f2f2f7;--card:#fff;--tx:#111;--sub:#8a8a8e;--ln:#e5e5ea;--ac:#0a84ff;--rd:#ff453a;--gn:#30d158}
 @media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--tx:#fff;--sub:#98989f;--ln:#2c2c2e}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
-body{color:var(--tx);font:16px -apple-system,SF Pro Text,system-ui,sans-serif;position:fixed;inset:0;width:100%}
-#app{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 110px)}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px -apple-system,SF Pro Text,system-ui,sans-serif}
+#app{max-width:520px;margin:0 auto;min-height:calc(100vh + 2px);padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 110px)}
 .top{display:flex;justify-content:space-between;align-items:center;margin:6px 0 14px;gap:8px}
 .top .r{display:flex;gap:8px}
 h1{font-size:32px;margin:0;font-weight:800;letter-spacing:-.5px}
@@ -217,7 +217,7 @@ async function doSync(){
   throw new Error(p.status==404?'Репозиторий не найден (проверьте логин/название/токен)':'Ошибка записи '+p.status)}
  }catch(e){SS='err';GH.err=e.message=='Failed to fetch'?'Нет интернета':e.message}
  localStorage.setItem(G,JSON.stringify(GH));busy=false;if(!document.getElementById('sheet').classList.contains('on')&&document.activeElement.tagName!='INPUT')render();if(again){again=false;doSync()}}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();document.getElementById('app').scrollTop=0});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();scrollTo(0,0)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(GH.token)doSync();else render()}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 render();if(GH.token)doSync();
