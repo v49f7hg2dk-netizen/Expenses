@@ -29,6 +29,10 @@ h1{font-size:32px;margin:0;font-weight:800;letter-spacing:-.5px}
 .row .s{text-align:right;font-weight:700;white-space:nowrap}
 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:21px;flex:none}
 .dh{display:flex;justify-content:space-between;color:var(--sub);font-size:13px;font-weight:600;text-transform:uppercase;margin:18px 6px 6px}
+.mc{padding:8px 0}.mch{display:flex;justify-content:space-between;align-items:center}.mch .chv{color:var(--sub);font-size:12px;margin-left:6px;display:inline-block;transition:.2s}.mch .chv.o{transform:rotate(90deg)}
+.subl{background:var(--bg);border-radius:14px;padding:0 12px;margin:8px 0 6px}
+.mi{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--ln);font-size:15px}.mi:first-child{border:0}
+.mi .md{color:var(--sub);width:42px;flex:none;font-size:13px}.mi .mt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mi b{white-space:nowrap}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:8px 8px calc(env(safe-area-inset-bottom) + 6px);background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid var(--ln)}
 nav button{background:none;border:0;color:var(--sub);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 14px}
 nav button i{font-style:normal;font-size:22px}nav button.on{color:var(--ac)}
@@ -71,7 +75,7 @@ input.f,select.f{width:100%;padding:13px;border-radius:14px;border:0;background:
 const DEF=[["Продукты","🛒","#34c759"],["Зоомагазин","🐾","#ff9f0a"],["Кафе","🍕","#ff6b6b"],["Алкоголь","🍺","#bf8f00"],["Транспорт","🚕","#ffd60a"],["Связь","📱","#64d2ff"],["Подписки","☁️","#5e5ce6"],["Одежда и обувь","👟","#bf5af2"],["Маркетплейсы","📦","#0a84ff"],["Аптеки","💊","#30d158"],["Развлечения","🎬","#ff375f"],["Прочее","✨","#8e8e93"]].map(c=>({n:c[0],i:c[1],c:c[2]}));
 const PAL=["#34c759","#30d158","#64d2ff","#0a84ff","#5e5ce6","#bf5af2","#ff375f","#ff6b6b","#ff9f0a","#ffd60a","#bf8f00","#8e8e93"];
 const K='exp_v2',R='exp_rate',G='exp_gh',CK='exp_cats',UK='exp_cur',DK='exp_card';
-let E=JSON.parse(localStorage.getItem(K)||'[]'),RATE=+localStorage.getItem(R)||28,tab='today',mon=new Date().toISOString().slice(0,7),CUR=localStorage.getItem(UK)||'BYN';
+let E=JSON.parse(localStorage.getItem(K)||'[]'),RATE=+localStorage.getItem(R)||28,tab='today',mon=new Date().toISOString().slice(0,7),CUR=localStorage.getItem(UK)||'BYN',MC=null;
 let CS=JSON.parse(localStorage.getItem(CK)||'null')||{cats:DEF,cu:0},CATS=CS.cats,CU=CS.cu;
 let CARD=JSON.parse(localStorage.getItem(DK)||'null');
 let GH=JSON.parse(localStorage.getItem(G)||'{}'),SS=GH.token?'idle':'off',busy=false,again=false,timer;
@@ -103,6 +107,7 @@ function shortNow(){const b=CARD?CARD.short||0:0,su=CARD?CARD.su||0:0;let s=b;L(
 function cardDue(){if(CARD&&CARD.on===false)return false;if(!CARD||!CARD.d)return true;return (new Date(today())-new Date(CARD.d))/864e5>=7}
 function banner(){if(CARD&&CARD.on===false)return '';const s=shortNow(),due=cardDue();if(!(s>0||due))return '';
  return `<div class="bn ${s>0?'red':''}" onclick="openRec()"><i>💳</i><div><b>${s>0?'На кредитке не хватает '+f2(s)+' ₽':'Сверьте баланс кредитки'}</b><span>${s>0?(due?'Пора сверить баланс · ':'')+'≈ '+f2(s/RATE)+' BYN':'Раз в неделю · нажмите, чтобы сверить'}</span></div></div>`}
+function tgMC(i){const n=window._mb[i];MC=MC==n?null:n;render()}
 function render(){
  const sub=['cats','rev','card','inc'].includes(tab);
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab||(sub&&b.dataset.t=='set')));
@@ -116,10 +121,11 @@ function render(){
   h+=l.length?`<div class="card" style="padding:4px 16px">${l.sort((a,b)=>b.u-a.u).map(rowH).join('')}</div>`:`<div class="empty" style="padding:14px">Сегодня трат пока нет</div>`}
  if(tab=='hist'){h=top('История')+(all.length?group(all).map(([d,l])=>dayBlock(d,l)).join(''):'<div class="empty">Пусто</div>')}
  if(tab=='month'){const l=all.filter(e=>e.d.slice(0,7)==mon),tot=val(l),days=new Set(l.map(e=>e.d)).size,inc=INC().filter(e=>e.d.slice(0,7)==mon),it=val(inc);
-  const by=CATS.map(c=>[c,val(l.filter(e=>e.c==c.n))]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+  const by=CATS.map(c=>[c,val(l.filter(e=>e.c==c.n))]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);window._mb=by.map(x=>x[0].n);
   h=top('Месяц')+`<div class="mn"><button onclick="sm(-1)">‹</button><b>${MN[+mon.slice(5)-1]} ${mon.slice(0,4)}</b><button onclick="sm(1)">›</button></div><div class="card hero" onclick="tg()"><div class="hl">Всего за месяц</div><div class="huge">${f2(tot)}<small>${U()}</small></div><div class="hs">В среднем в день ${f2(days?tot/days:0)} ${U()}</div></div>`+
-  (it>0?`<div class="card" style="display:flex;justify-content:space-between"><span>💰 Доходы <b style="color:var(--gn)">+${f2(it)} ${U()}</b></span><span style="color:var(--sub)">Разница <b style="color:${it-tot>=0?'var(--gn)':'var(--rd)'}">${it-tot>=0?'+':'−'}${f2(Math.abs(it-tot))}</b></span></div>`:'')+`<div class="card">`+
-  (by.length?by.map(([c,v])=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between"><span>${esc(c.i)} ${esc(c.n)}</span><b>${f2(v)} ${U()}</b></div><div class="bar"><div style="width:${v/by[0][1]*100}%;background:${c.c}"></div></div><small style="color:var(--sub)">${(v/tot*100).toFixed(1)}%</small></div>`).join(''):'<div class="empty">Нет данных</div>')+'</div>'}
+  (it>0?`<div class="card" style="display:flex;justify-content:space-between"><span>💰 Доходы <b style="color:var(--gn)">+${f2(it)} ${U()}</b></span><span style="color:var(--sub)">Разница <b style="color:${it-tot>=0?'var(--gn)':'var(--rd)'}">${it-tot>=0?'+':'−'}${f2(Math.abs(it-tot))}</b></span></div>`:'')+`<div class="card" style="padding:8px 16px">`+
+  (by.length?by.map(([c,v],i)=>{const op=MC==c.n,items=l.filter(e=>e.c==c.n).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.u-a.u);
+   return `<div class="mc"><div onclick="tgMC(${i})"><div class="mch"><span>${esc(c.i)} ${esc(c.n)}</span><span><b>${f2(v)} ${U()}</b><span class="chv ${op?'o':''}">▶</span></span></div><div class="bar"><div style="width:${v/by[0][1]*100}%;background:${c.c}"></div></div><small style="color:var(--sub)">${(v/tot*100).toFixed(1)}% · ${items.length} зап.</small></div>${op?`<div class="subl">${items.map(e=>`<div class="mi" onclick="openAdd('${e.id}')"><span class="md">${e.d.slice(8)}.${e.d.slice(5,7)}</span><span class="mt">${esc(e.n||c.n)}${e.k?' 💳':''}</span><b>${fm([e])}</b></div>`).join('')}</div>`:''}</div>`}).join(''):'<div class="empty">Нет данных</div>')+'</div>'}
  if(tab=='cats'){h=back('Категории')+`<div class="card" style="padding:4px 16px">${CATS.map((c,i)=>`<div class="row" onclick="openCat(${i})"><div class="ic" style="background:${c.c}28">${esc(c.i)}</div><div class="t"><b>${esc(c.n)}</b><span>${all.filter(e=>e.c==c.n).length} записей</span></div><span style="color:var(--sub)">›</span></div>`).join('')}</div><button class="btn g" onclick="openCat(-1)">+ Новая категория</button>`}
  if(tab=='rev'){const g={};all.forEach(e=>{const k=e.n||e.c;(g[k]=g[k]||[]).push(e)});
   const ks=Object.keys(g).sort((a,b)=>sumB(g[b])-sumB(g[a]));
@@ -140,7 +146,7 @@ function render(){
  <div class="card"><button class="btn r" onclick="wipe()">Удалить все записи</button></div><div class="empty" style="padding:0">Записей: ${all.length}</div>`}
  A.innerHTML=h}
 function recat(i,c){const k=window._ks[i],t=Date.now();E=E.map(e=>(!e.x&&!e.t&&(e.n||e.c)==k)?{...e,c,u:t}:e);save()}
-function sm(n){let[y,m]=mon.split('-').map(Number);m+=n;if(m<1){m=12;y--}if(m>12){m=1;y++}mon=y+'-'+String(m).padStart(2,'0');render()}
+function sm(n){let[y,m]=mon.split('-').map(Number);m+=n;if(m<1){m=12;y--}if(m>12){m=1;y++}mon=y+'-'+String(m).padStart(2,'0');MC=null;render()}
 const openS=()=>document.getElementById('sheet').classList.add('on');
 const head=(t,del)=>`<div class="grab"></div><div class="fh"><button class="fx" onclick="closeS()">Отмена</button><b>${t}</b>${del?`<button class="fx d" onclick="${del}">Удалить</button>`:'<span style="width:80px"></span>'}</div>`;
 let cur={},cc={},inc={};
