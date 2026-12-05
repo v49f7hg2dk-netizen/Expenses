@@ -30,18 +30,26 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-ar
 nav button{background:none;border:0;color:var(--sub);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 14px}
 nav button i{font-style:normal;font-size:22px}nav button.on{color:var(--ac)}
 #fab{position:fixed;right:20px;bottom:calc(env(safe-area-inset-bottom) + 78px);width:62px;height:62px;border-radius:31px;border:0;background:var(--ac);color:#fff;font-size:36px;box-shadow:0 8px 24px rgba(10,132,255,.45)}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:flex-end;z-index:9}.sheet.on{display:flex}
-.sh{background:var(--bg);width:100%;max-width:520px;margin:auto;border-radius:26px 26px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 16px);max-height:92vh;overflow:auto}
-.amt{width:100%;font-size:46px;font-weight:800;text-align:center;border:0;background:none;color:var(--tx);outline:0}
-.conv{text-align:center;color:var(--sub);margin-bottom:10px}
-.cur{display:flex;background:var(--card);border-radius:12px;padding:3px;margin:0 auto 8px;width:200px}
-.cur button{flex:1;border:0;background:none;border-radius:10px;padding:8px;font-size:15px;font-weight:700;color:var(--sub)}.cur button.on{background:var(--ac);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
-.cat{background:var(--card);border:2px solid transparent;border-radius:16px;padding:10px 2px;text-align:center;font-size:11px;color:var(--tx);overflow:hidden}
-.cat i{display:block;font-style:normal;font-size:24px;margin-bottom:3px}.cat.on{border-color:var(--ac)}
-input.f,select.f{width:100%;padding:13px;border-radius:14px;border:0;background:var(--card);color:var(--tx);font-size:16px;margin-bottom:8px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:9}.sheet.on{display:flex}
+.sh{background:var(--bg);width:100%;max-width:520px;margin:auto;border-radius:28px 28px 0 0;padding:8px 16px calc(env(safe-area-inset-bottom) + 14px);max-height:88vh;overflow:auto}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--ln);margin:2px auto 10px}
+.fh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.fh b{font-size:17px}
+.fx{background:none;border:0;color:var(--ac);font-size:16px;width:80px;padding:6px 0;text-align:left}.fx.d{color:var(--rd);text-align:right}
+.amtc{background:var(--card);border-radius:20px;padding:10px 12px;display:flex;align-items:center;gap:8px;margin-top:4px}
+.amt{flex:1;min-width:0;font-size:44px;font-weight:800;border:0;background:none;color:var(--tx);outline:0;padding:0;letter-spacing:-1px}
+.cur2{display:flex;background:var(--bg);border-radius:12px;padding:3px;flex:none}
+.cur2 button{border:0;background:none;border-radius:9px;padding:9px 12px;font-size:15px;font-weight:700;color:var(--sub)}.cur2 button.on{background:var(--ac);color:#fff}
+.conv{color:var(--sub);font-size:14px;margin:6px 6px 12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:var(--card);border:2px solid transparent;border-radius:20px;padding:9px 14px;font-size:15px;color:var(--tx);white-space:nowrap}
+.grp{background:var(--card);border-radius:18px;padding:0 14px;margin:2px 0 12px}
+.gr{display:flex;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid var(--ln)}.gr:last-child{border:0}
+.gr input[type=text]{flex:1;min-width:0;border:0;background:none;color:var(--tx);font-size:16px;outline:0;padding:0}
+.dq{display:flex;gap:6px;flex:1}.dq button{border:0;background:var(--bg);color:var(--tx);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:600}.dq button.on{background:var(--ac);color:#fff}
+.gr input[type=date]{flex:none;width:128px;min-width:0;max-width:128px;border:0;background:var(--bg);color:var(--tx);border-radius:10px;padding:7px 6px;font-size:14px;-webkit-appearance:none;appearance:none;text-align:center;height:34px}
 .btn{width:100%;padding:15px;border:0;border-radius:16px;background:var(--ac);color:#fff;font-size:17px;font-weight:700;margin-top:6px}
 .btn.g{background:var(--card);color:var(--ac)}.btn.r{background:var(--card);color:var(--rd)}
+input.f,select.f{width:100%;padding:13px;border-radius:14px;border:0;background:var(--card);color:var(--tx);font-size:16px;margin-bottom:8px}
 .bar{height:8px;border-radius:4px;background:var(--ln);margin-top:6px;overflow:hidden}.bar div{height:100%;border-radius:4px}
 .mn{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.mn button{background:var(--card);border:0;border-radius:12px;width:44px;height:40px;color:var(--ac);font-size:20px}
 .empty{text-align:center;color:var(--sub);padding:30px 0}.st{font-size:13px;color:var(--sub);margin:6px 2px}
@@ -67,7 +75,9 @@ const L=()=>E.filter(e=>!e.x);
 const saveC=()=>{CU=Date.now();localStorage.setItem(CK,JSON.stringify({cats:CATS,cu:CU}));queueSync()};
 const save=()=>{localStorage.setItem(K,JSON.stringify(E));queueSync()};
 const f2=x=>x.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
-const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>iso(new Date());
+const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return iso(d)};
 const fd=d=>{const[y,m,dd]=d.split('-');const w=['вс','пн','вт','ср','чт','пт','сб'][new Date(d+'T12:00').getDay()];return `${dd}.${m}.${y}, ${w}`};
 const MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const sumB=l=>l.reduce((s,e)=>s+e.a,0),sumR=l=>l.reduce((s,e)=>s+e.a*(e.r||RATE),0);
@@ -115,14 +125,21 @@ function sm(n){let[y,m]=mon.split('-').map(Number);m+=n;if(m<1){m=12;y--}if(m>12
 let cur={},cc={};
 function openAdd(id){const e=id?E.find(x=>x.id==id):null;cur=e?{...e,cur:e.o=='RUB'?'RUB':'BYN',a:e.o=='RUB'?e.ao:e.a}:{id:null,d:today(),c:CATS[0].n,a:'',n:'',cur:'BYN'};showForm()}
 function showForm(){const c=cur;
- document.getElementById('sh').innerHTML=`<div class="cur"><button class="${c.cur=='BYN'?'on':''}" onclick="cur.cur='BYN';showForm()">BYN</button><button class="${c.cur=='RUB'?'on':''}" onclick="cur.cur='RUB';showForm()">RUB ₽</button></div>
- <input class="amt" id="am" type="number" inputmode="decimal" placeholder="0.00" value="${c.a}" oninput="cur.a=this.value;cv()"><div class="conv" id="cv"></div>
- <div class="grid">${CATS.map((x,i)=>`<button class="cat ${x.n==c.c?'on':''}" onclick="cur.c=CATS[${i}].n;showForm()"><i>${esc(x.i)}</i>${esc(x.n)}</button>`).join('')}</div>
- <input class="f" id="nt" placeholder="Заметка (необязательно)" value="${esc(c.n)}" oninput="cur.n=this.value"><input class="f" type="date" id="dt" value="${c.d}" onchange="cur.d=this.value">
- <button class="btn" onclick="saveE()">${c.id?'Сохранить':'Добавить'}</button>${c.id?'<button class="btn r" onclick="delE()">Удалить</button>':''}`;
- document.getElementById('sheet').classList.add('on');cv();if(!c.id&&!c.a)setTimeout(()=>document.getElementById('am').focus(),250)}
+ document.getElementById('sh').innerHTML=`<div class="grab"></div>
+ <div class="fh"><button class="fx" onclick="closeS()">Отмена</button><b>${c.id?'Запись':'Новая трата'}</b>${c.id?'<button class="fx d" onclick="delE()">Удалить</button>':'<span style="width:80px"></span>'}</div>
+ <div class="amtc"><input class="amt" id="am" type="number" inputmode="decimal" placeholder="0" value="${c.a}" oninput="cur.a=this.value;cv()"><div class="cur2"><button id="cb" onclick="setCur('BYN')">BYN</button><button id="cr" onclick="setCur('RUB')">₽</button></div></div>
+ <div class="conv" id="cv"></div>
+ <div class="chips" id="chips">${CATS.map((x,i)=>`<button class="chip" data-n="${esc(x.n)}" onclick="setCat(${i})">${esc(x.i)} ${esc(x.n)}</button>`).join('')}</div>
+ <div class="grp"><div class="gr"><span>📝</span><input type="text" id="nt" placeholder="Название или заметка" value="${esc(c.n)}" oninput="cur.n=this.value"></div>
+ <div class="gr"><div class="dq"><button id="d0" onclick="setD(today())">Сегодня</button><button id="d1" onclick="setD(yest())">Вчера</button></div><input type="date" id="dt" value="${c.d}" onchange="setD(this.value)"></div></div>
+ <button class="btn" onclick="saveE()">${c.id?'Сохранить':'Добавить'}</button>`;
+ document.getElementById('sheet').classList.add('on');setCur(c.cur);setCat(CATS.findIndex(x=>x.n==c.c)<0?0:CATS.findIndex(x=>x.n==c.c),true);setD(c.d);
+ if(!c.id)setTimeout(()=>document.getElementById('am').focus(),250)}
+function setCur(v){cur.cur=v;document.getElementById('cb').classList.toggle('on',v=='BYN');document.getElementById('cr').classList.toggle('on',v=='RUB');cv()}
+function setCat(i,noscroll){cur.c=CATS[i].n;document.querySelectorAll('#chips .chip').forEach((b,j)=>{const on=j==i,k=CATS[j];b.style.background=on?k.c+'33':'';b.style.borderColor=on?k.c:'transparent';b.style.fontWeight=on?'700':'400';if(on)b.scrollIntoView({inline:'center',block:'nearest',behavior:noscroll?'auto':'smooth'})})}
+function setD(d){if(!d)return;cur.d=d;document.getElementById('dt').value=d;document.getElementById('d0').classList.toggle('on',d==today());document.getElementById('d1').classList.toggle('on',d==yest())}
 const rateFor=()=>cur.id?(cur.r||RATE):RATE;
-function cv(){const a=parseFloat(String(cur.a).replace(',','.'))||0,r=rateFor();document.getElementById('cv').textContent=cur.cur=='RUB'?'RUB · ≈ '+f2(a/r)+' BYN':'BYN · ≈ '+f2(a*r)+' ₽'}
+function cv(){const a=parseFloat(String(cur.a).replace(',','.'))||0,r=rateFor();document.getElementById('cv').textContent=cur.cur=='RUB'?'≈ '+f2(a/r)+' BYN':'≈ '+f2(a*r)+' ₽'}
 function saveE(){const v=parseFloat(String(cur.a).replace(',','.'));if(!(v>0)){document.getElementById('am').focus();return}
  const rub=cur.cur=='RUB',r=rateFor(),a=rub?v/r:v,x=rub?{o:'RUB',ao:v}:{o:undefined,ao:undefined};
  if(cur.id){const i=E.findIndex(z=>z.id==cur.id);E[i]={...E[i],d:cur.d,c:cur.c,a,r,n:cur.n,...x,u:Date.now()}}else E.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),d:cur.d,c:cur.c,a,n:cur.n,r,...x,u:Date.now()});
@@ -130,7 +147,7 @@ function saveE(){const v=parseFloat(String(cur.a).replace(',','.'));if(!(v>0)){d
 function delE(){if(confirm('Удалить запись?')){const i=E.findIndex(x=>x.id==cur.id);E[i]={...E[i],x:1,u:Date.now()};save();closeS();render()}}
 function closeS(){document.getElementById('sheet').classList.remove('on')}
 function openCat(i){cc=i>=0?{...CATS[i],idx:i,old:CATS[i].n}:{idx:-1,n:'',i:'🏷',c:PAL[3]};catForm();document.getElementById('sheet').classList.add('on')}
-function catForm(){document.getElementById('sh').innerHTML=`<input class="f" id="cn" placeholder="Название" value="${esc(cc.n)}" oninput="cc.n=this.value"><input class="f" id="ci" placeholder="Эмодзи" value="${esc(cc.i)}" oninput="cc.i=this.value"><div class="pal">${PAL.map(p=>`<b class="${p==cc.c?'on':''}" style="background:${p}" onclick="cc.c='${p}';catForm()"></b>`).join('')}</div><button class="btn" onclick="saveCat()">Сохранить</button>${cc.idx>=0&&cc.old!='Прочее'?'<button class="btn r" onclick="delCat()">Удалить (записи уйдут в «Прочее»)</button>':''}`}
+function catForm(){document.getElementById('sh').innerHTML=`<div class="grab"></div><input class="f" id="cn" placeholder="Название" value="${esc(cc.n)}" oninput="cc.n=this.value"><input class="f" id="ci" placeholder="Эмодзи" value="${esc(cc.i)}" oninput="cc.i=this.value"><div class="pal">${PAL.map(p=>`<b class="${p==cc.c?'on':''}" style="background:${p}" onclick="cc.c='${p}';catForm()"></b>`).join('')}</div><button class="btn" onclick="saveCat()">Сохранить</button>${cc.idx>=0&&cc.old!='Прочее'?'<button class="btn r" onclick="delCat()">Удалить (записи уйдут в «Прочее»)</button>':''}<button class="btn g" onclick="closeS()">Отмена</button>`}
 function saveCat(){const n=cc.n.trim();if(!n){return}if(CATS.some((c,i)=>c.n==n&&i!=cc.idx)){alert('Такая категория уже есть');return}
  const o={n,i:(cc.i||'🏷').trim(),c:cc.c};if(cc.idx>=0){if(cc.old=='Прочее'&&n!='Прочее'){alert('«Прочее» переименовать нельзя');return}CATS[cc.idx]=o;if(n!=cc.old){const t=Date.now();E=E.map(e=>e.c==cc.old?{...e,c:n,u:t}:e);save()}}else CATS.push(o);
  saveC();closeS();render()}
