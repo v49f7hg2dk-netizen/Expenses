@@ -120,7 +120,9 @@ function balCard(){const m=mon,o=openB(m),n=net(m),now=m==today().slice(0,7);
  if(o===null)return h+`<div class="st" style="margin:0 0 10px">Укажите, сколько всего денег у вас сейчас (наличные, карты, счета). Дальше остаток будет считаться сам.</div><button class="btn" style="margin:0" onclick="openBR()">Указать остаток</button></div>`;
  h+=`<div class="br tap" onclick="openOB('${m}')"><span>На начало месяца</span><b>${f2(op)} ${U()}</b></div><div class="br"><span>Доходы</span><b style="color:var(--gn)">+${f2(i)}</b></div><div class="br"><span>Расходы</span><b>−${f2(e)}</b></div>`;
  if(Math.abs(ad)>0.004)h+=`<div class="br tap" onclick="openAL()"><span>Корректировки сверки</span><b>${sg(ad)}</b></div>`;
- h+=`<div class="bt"><span>${now?'Сейчас':'На конец месяца'}</span><b style="color:${close<0?'var(--rd)':'var(--tx)'}">${f2(close)} ${U()}</b></div>`;
+ const sR=now?shortNow():0,sv=Rr?sR:sR/RATE;
+ if(sR>0.5)h+=`<div class="bt"><span>На счетах сейчас</span><b>${f2(close+sv)} ${U()}</b></div><div class="br" style="border:0;padding:6px 0 2px"><span>Нужно закинуть на кредитку</span><b style="color:var(--rd)">−${f2(sv)} ${U()}</b></div><div style="border-top:1px dashed var(--ln);margin:6px 0 0"></div><div class="bt" style="padding-top:8px"><span>С учётом кредитки</span><b style="color:${close<0?'var(--rd)':'var(--gn)'}">${f2(close)} ${U()}</b></div>`;
+ else h+=`<div class="bt"><span>${now?'Сейчас':'На конец месяца'}</span><b style="color:${close<0?'var(--rd)':'var(--tx)'}">${f2(close)} ${U()}</b></div>`;
  const rc2=RC();if(rc2)h+=`<div class="st" style="margin:8px 0 0">Последняя сверка: ${fd(rc2.d)}</div>`;
  return h+'</div>'}
 function shortNow(){const b=CARD?CARD.short||0:0,su=CARD?CARD.su||0:0;let s=b;L().forEach(e=>{if(e.k&&(e.kt||0)>su)s+=e.a*(e.r||RATE)});TUP().forEach(e=>{if((e.cr||0)>su)s-=e.ao||e.a*(e.r||RATE)});return Math.max(0,s)}
@@ -195,15 +197,15 @@ function delE(){if(confirm('Удалить запись?')){const i=E.findIndex(
 function closeS(){document.getElementById('sheet').classList.remove('on')}
 const pn=id=>parseFloat(String(document.getElementById(id).value).replace(',','.'));
 const curTg=(p,v)=>`<div class="cur2"><button id="${p}b" onclick="${p}set('BYN')">BYN</button><button id="${p}r" onclick="${p}set('RUB')">₽</button></div>`;
-function openBR(){const m=today().slice(0,7),o=openB(m),n=net(m),nt=n.i-n.e+n.a;BR={m,o,net:nt,calc:o===null?null:o+nt,cur:'BYN'};
- document.getElementById('sh').innerHTML=head('Сверка баланса')+`<div class="st" style="margin:4px 2px 8px">${BR.calc===null?'Введите, сколько сейчас денег всего (наличные, карты, счета). Это станет отправной точкой.':'По расчёту сейчас: <b>'+f2(BR.calc)+' BYN</b> (≈ '+f2(BR.calc*RATE)+' ₽). Введите, сколько на самом деле.'}</div><div class="amtc"><input class="amt" id="brv" type="number" inputmode="decimal" placeholder="0" oninput="brUpd()">${curTg('br')}</div><div class="conv" id="brd"></div><button class="btn" onclick="saveBR()">${BR.calc===null?'Сохранить':'Сверить'}</button>`;
+function openBR(){const m=today().slice(0,7),o=openB(m),n=net(m),nt=n.i-n.e+n.a;const sb=shortNow()/RATE;BR={m,o,net:nt,sb,calc:o===null?null:o+nt+sb,cur:'BYN'};
+ document.getElementById('sh').innerHTML=head('Сверка баланса')+`<div class="st" style="margin:4px 2px 8px">${BR.calc===null?'Введите, сколько сейчас денег на счетах и наличными (долг по кредитке не вычитайте). Это станет отправной точкой.':'По расчёту на счетах сейчас (без учёта долга по кредитке): <b>'+f2(BR.calc)+' BYN</b> (≈ '+f2(BR.calc*RATE)+' ₽). Введите, сколько на самом деле.'}</div><div class="amtc"><input class="amt" id="brv" type="number" inputmode="decimal" placeholder="0" oninput="brUpd()">${curTg('br')}</div><div class="conv" id="brd"></div><button class="btn" onclick="saveBR()">${BR.calc===null?'Сохранить':'Сверить'}</button>`;
  openS();brset('BYN');setTimeout(()=>document.getElementById('brv').focus(),250)}
 function brset(v){BR.cur=v;document.getElementById('brb').classList.toggle('on',v=='BYN');document.getElementById('brr').classList.toggle('on',v=='RUB');brUpd()}
 function brB(){const v=pn('brv');if(isNaN(v))return null;return BR.cur=='RUB'?v/RATE:v}
 function brUpd(){const a=brB(),d=document.getElementById('brd');if(a===null){d.textContent='';return}if(BR.calc===null){d.textContent='≈ '+f2(BR.cur=='RUB'?a:a*RATE)+(BR.cur=='RUB'?' ₽ = '+f2(a)+' BYN':' ₽');return}const df=a-BR.calc;d.textContent=Math.abs(df)<0.005?'Всё сходится':'Разница: '+sg(CUR=='RUB'?df*RATE:df)+' '+U()+'. Будет добавлена корректировка.'}
 function upsert(o){const i=E.findIndex(e=>e.id==o.id);if(i>=0)E[i]={...E[i],...o,x:undefined};else E.push(o)}
 function saveBR(){const a=brB();if(a===null){document.getElementById('brv').focus();return}const t=Date.now();
- if(BR.calc===null)upsert({id:'ob'+BR.m,t:'ob',m:BR.m,a:a-BR.net,u:t});
+ if(BR.calc===null)upsert({id:'ob'+BR.m,t:'ob',m:BR.m,a:a-BR.sb-BR.net,u:t});
  else{const df=a-BR.calc;if(Math.abs(df)>=0.005)E.push({id:'adj'+t.toString(36)+Math.random().toString(36).slice(2,5),t:'adj',d:today(),c:'Сверка',n:'Корректировка сверки',a:df,r:RATE,u:t})}
  upsert({id:'rcmark',t:'rc',d:today(),u:t});save();closeS();render()}
 function openOB(m){const o=openB(m);OBS={m,cur:'BYN'};const has=OB().some(e=>e.m==m);
